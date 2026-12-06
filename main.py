@@ -19,20 +19,18 @@ class ResearchResponse(BaseModel):
     tools_used : list[str]
 
     def __str__(self : str) -> str:
-        # Remove any stray LaTeX/Markdown symbols
-        clean_summary = re.sub(r"\$\$?", "", self.summary).replace("**", "")
 
-        # Wrap each paragraph/line cleanly to 78 characters for easy terminal reading
+        clean_summary = re.sub(r"\$\$?", "", self.summary).replace("**", "")
         wrapped_lines = []
         for line in clean_summary.splitlines():
             if not line.strip():
                 wrapped_lines.append("")
             elif line.lstrip().startswith(("-", "•", "*")):
                 wrapped_lines.append(
-                    textwrap.fill(line, width=78, subsequent_indent="    ")
+                    textwrap.fill(line, width=80, subsequent_indent="    ")
                 )
             else:
-                wrapped_lines.append(textwrap.fill(line, width=78))
+                wrapped_lines.append(textwrap.fill(line, width=80))
 
         formatted_summary = "\n".join(wrapped_lines)
         sources_str=", ".join(self.sources) if self.sources else "None"
@@ -56,7 +54,7 @@ prompt = ChatPromptTemplate.from_messages(
         (
             "system",
             """You are a helpful AI research assistant that answers every question asked by the user.
-                - Use `search` or `wikipedia` whenever external facts, current events, or verification are helpful.
+                - Use `search` or `wikipedia` whenever external facts,current events and verification are helpful.
                 - If a question is about math, coding, logic, or general concepts—or if the tools return no results—answer directly using your own knowledge.
                 - Write the `summary` in clean, human-readable plain text optimized for a terminal/CLI: NEVER use LaTeX syntax (no `$`, `$$`, `\\text`, `\\frac`, or `\\sqrt`). Use plain text and standard Unicode symbols (e.g., Attention(Q, K, V) = softmax((Q · Kᵀ) / √d_k) · V).
                 - Format `summary` for easy reading in a terminal:
