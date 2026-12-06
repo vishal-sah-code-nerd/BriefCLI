@@ -31,6 +31,6 @@ It dynamically decides when to query external sources v/s answering from general
 anvesh-cli/
 ├── main.py            # Main CLI loop, prompt template, memory, and output formatting
 ├── tools.py           # Custom @tool wrappers for DuckDuckGo Search and Wikipedia
-├── .env               # API keys (ignored by Git)
+├── .env               # API key
 ├── requirements.txt   # Python dependencies
 └── README.md          # Project documentation
