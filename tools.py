@@ -16,7 +16,7 @@ _wiki = WikipediaQueryRun(api_wrapper=api_wrapper)
 
 @tool("wikipedia")
 def wiki_tool(query: str) -> str:
-    """Search Wikipedia for encyclopedic facts, biographies, and historical summaries."""
+    """Search Wikipedia for facts, biography, and historical datas."""        # docstring
     try:
         result = _wiki.run(query)
         return result if result else "No Wikipedia page found. Try the search tool or general knowledge."
@@ -29,31 +29,35 @@ class SearchInput(BaseModel):
 
 @tool("search", args_schema=SearchInput)
 def search_tool(query: Optional[str] = None, queries: Optional[list[str]] = None) -> str:
-    """Search the web for real-time news, recent events, or general information"""
+    """Search the web for real-time news and events"""                        # docstring
     search_list = queries if queries else ([query] if query else [])
+    
     if not search_list:
-        return "No query provided. Pass a search string in `query`."
+        return "No query provided. Pass a question in `query`."
 
-    all_outputs = []
+    all_output = []
+    
     for q in search_list:
         try:
             from ddgs import DDGS
-            results = DDGS().text(q, backend="auto", max_results=5)
+            results = DDGS().text(q1, backend="auto", max_results=5)
             if results:
                 formatted = "\n".join(
                     f"- {r.get('title', '')}: {r.get('body', '')} (Source: {r.get('href', '')})"
                     for r in results
                 )
-                all_outputs.append(f"Results for '{q}':\n{formatted}")
+                all_output.append(f"Results for '{q1}':\n{formatted}")
             else:
-                all_outputs.append(f"No search results found for '{q}'.")
+                all_output.append(f"No search results found for '{q1}'.")
+                
         except ImportError:
             try:
                 wrapper = DuckDuckGoSearchAPIWrapper(backend="auto", max_results=5)
-                all_outputs.append(DuckDuckGoSearchRun(api_wrapper=wrapper).run(q))
+                all_output.append(DuckDuckGoSearchRun(api_wrapper=wrapper).run(q1))
             except Exception as e:
-                all_outputs.append(f"Search unavailable for '{q}' ({e}).")
+                all_output.append(f"Search unavailable for '{q1}' ({e}).")
         except Exception as e:
-            all_outputs.append(f"Search failed for '{q}' ({e}).")
+            all_output.append(f"Search failed for '{q1}' ({e}).")
 
-    return "\n\n".join(all_outputs)
+    
+    return "\n\n".join(all_output)
