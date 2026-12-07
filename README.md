@@ -28,7 +28,7 @@ It dynamically decides when to query external sources v/s answering from general
 ## 📂 Project Structure
 
 ```text
-anvesh-cli/
+brief-cli/
 ├── main.py            # Main CLI loop, prompt template, memory, and output formatting
 ├── tools.py           # Custom @tool wrappers for DuckDuckGo Search and Wikipedia
 ├── .env               # API key
